@@ -23,7 +23,10 @@ func show_menu() -> void:
 	menu = Menu.new()
 	menu.name = "Menu"
 	menu.net = net
-	add_child(menu)
+	var menu_layer := CanvasLayer.new()
+	menu_layer.name = "MenuLayer"
+	add_child(menu_layer)
+	menu_layer.add_child(menu)
 	menu.start_training.connect(func() -> void: start_game(true))
 	menu.start_room.connect(func() -> void: start_game(false))
 

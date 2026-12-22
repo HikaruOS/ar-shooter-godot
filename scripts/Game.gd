@@ -26,6 +26,7 @@ var player_root: Node3D
 var weapon_pivot: Node3D
 var weapon_model: Node3D
 var camera_bg: TextureRect
+var no_cam_label: Label
 var feed_tries := 0
 
 var players := {}
@@ -96,7 +97,7 @@ func _setup_world() -> void:
 	plane.size = Vector2(40, 40)
 	floor_mesh.mesh = plane
 	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.05, 0.07, 0.1)
+	mat.albedo_color = Color(0.09, 0.12, 0.17)
 	mat.metallic = 0.1
 	mat.roughness = 0.8
 	floor_mesh.material_override = mat
@@ -140,11 +141,23 @@ func _try_camera_feed() -> void:
 		tex.which_feed = 0
 		camera_bg.texture = tex
 		camera_bg.visible = true
+		if no_cam_label != null:
+			no_cam_label.queue_free()
+			no_cam_label = null
 		return
 	camera_bg.visible = false
+	if no_cam_label == null:
+		no_cam_label = Label.new()
+		no_cam_label.text = "КАМЕРА НЕДОСТУПНА\nарена показана без фона"
+		no_cam_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		no_cam_label.set_anchors_preset(Control.PRESET_FULL_RECT)
+		no_cam_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		no_cam_label.add_theme_color_override("font_color", Color(0.0, 0.9, 1.0, 0.7))
+		no_cam_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		camera_bg.get_parent().add_child(no_cam_label)
 	feed_tries += 1
-	if feed_tries < 6:
-		await get_tree().create_timer(0.7).timeout
+	if feed_tries < 20:
+		await get_tree().create_timer(1.0).timeout
 		_try_camera_feed()
 
 func _setup_weapon(index: int) -> void:

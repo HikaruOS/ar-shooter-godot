@@ -21,7 +21,13 @@ var weapon_stats: Label
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
+	_fit()
+	get_viewport().size_changed.connect(_fit)
 	_build()
+
+func _fit() -> void:
+	position = Vector2.ZERO
+	size = get_viewport().get_visible_rect().size
 
 func _build() -> void:
 	var bg := ColorRect.new()

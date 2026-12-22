@@ -61,7 +61,7 @@ jobs:
       - name: Настройки редактора Godot
         run: |
           mkdir -p ~/.config/godot
-          cat > ~/.config/godot/editor_settings-4.tres <<EOF
+          cat > ~/.config/godot/editor_settings-4.4.tres <<EOF
           [gd_resource type="EditorSettings" format=3]
 
           [resource]
@@ -78,7 +78,7 @@ jobs:
       - name: Диагностика
         run: |
           echo "--- настройки редактора ---"
-          cat ~/.config/godot/editor_settings-4.tres || true
+          cat ~/.config/godot/editor_settings-4.4.tres || true
           echo "--- шаблоны ---"
           ls -la ~/.local/share/godot/export_templates/4.4.stable 2>/dev/null | head -12 || echo "нет шаблонов"
           echo "--- java ---"

@@ -26,7 +26,10 @@ jobs:
       - uses: android-actions/setup-android@v3
 
       - name: Пакеты Android SDK
-        run: sdkmanager "platform-tools" "build-tools;34.0.0" "platforms;android-34"
+        run: |
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" \
+            || sdkmanager "platform-tools" "platforms;android-34" "build-tools;35.0.0"
 
       - name: Godot 4.4
         run: |

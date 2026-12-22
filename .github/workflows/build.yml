@@ -23,13 +23,20 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
-
-      - name: Пакеты Android SDK
+      - name: Android SDK
         run: |
-          yes | sdkmanager --licenses > /dev/null 2>&1 || true
-          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" \
-            || sdkmanager "platform-tools" "platforms;android-34" "build-tools;35.0.0"
+          echo "SDK: $ANDROID_HOME"
+          ls "$ANDROID_HOME" || true
+          SDKM="$(ls -d $ANDROID_HOME/cmdline-tools/*/bin 2>/dev/null | head -1)"
+          if [ -n "$SDKM" ]; then
+            export PATH="$SDKM:$PATH"
+            yes | sdkmanager --licenses > /dev/null 2>&1 || true
+            if [ ! -d "$ANDROID_HOME/build-tools/34.0.0" ]; then
+              sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" || true
+            fi
+          fi
+          echo "build-tools:"; ls "$ANDROID_HOME/build-tools" || true
+          echo "platforms:"; ls "$ANDROID_HOME/platforms" || true
 
       - name: Godot 4.4
         run: |

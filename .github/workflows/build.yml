@@ -75,8 +75,19 @@ jobs:
       - name: Импорт ресурсов
         run: ./Godot_v4.4-stable_linux.x86_64 --headless --path . --import
 
+      - name: Диагностика
+        run: |
+          echo "--- настройки редактора ---"
+          cat ~/.config/godot/editor_settings-4.tres || true
+          echo "--- шаблоны ---"
+          ls -la ~/.local/share/godot/export_templates/4.4.stable 2>/dev/null | head -12 || echo "нет шаблонов"
+          echo "--- java ---"
+          echo "JAVA_HOME=$JAVA_HOME"; ls "$JAVA_HOME/bin/java" 2>/dev/null || echo "нет java"
+          echo "--- build-tools ---"
+          ls "$ANDROID_HOME/build-tools" 2>/dev/null || echo "нет build-tools"
+
       - name: Экспорт APK
-        run: ./Godot_v4.4-stable_linux.x86_64 --headless --path . --export-debug "Android" "$GITHUB_WORKSPACE/ar-shooter.apk"
+        run: ./Godot_v4.4-stable_linux.x86_64 --headless --verbose --path . --export-debug "Android" "$GITHUB_WORKSPACE/ar-shooter.apk"
 
       - uses: actions/upload-artifact@v4
         with:
